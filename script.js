@@ -1,14 +1,16 @@
 const EMAIL_ADDRESS = "pecekmaksymilian@gmail.com";
+const TOTAL_PROJECTS = 4;
 
 const paletteActions = [
-  { label: "Go to Overview", hint: "Section 01", type: "section", target: "#overview" },
-  { label: "Go to Selected Work", hint: "Section 02", type: "section", target: "#projects" },
+  { label: "Go to Overview", hint: "Section 01", type: "section", target: "#overview", id: "overview" },
+  { label: "Go to Selected Work", hint: "Section 02", type: "section", target: "#projects", id: "projects" },
   { label: "Inspect 01: Budget Split", hint: "Java 21 · QA", type: "project", index: 1 },
   { label: "Inspect 02: FLYDES — 3D Parts Platform", hint: "B.Eng. Thesis", type: "project", index: 2 },
   { label: "Inspect 03: Azure Shared Cloud Infrastructure", hint: "OpenTofu · RBAC", type: "project", index: 3 },
   { label: "Inspect 04: Training Tracker", hint: "Offline PWA", type: "project", index: 4 },
-  { label: "Go to Experience & Education", hint: "Section 03", type: "section", target: "#experience" },
-  { label: "Go to Technical Matrix", hint: "Section 04", type: "section", target: "#stack" },
+  { label: "Go to Experience & Education", hint: "Section 03", type: "section", target: "#experience", id: "experience" },
+  { label: "Go to Technical Matrix", hint: "Section 04", type: "section", target: "#stack", id: "stack" },
+  { label: "Go to Contact", hint: "Section 05", type: "section", target: "#contact", id: "contact" },
   { label: "Copy Email Address", hint: "Shortcut C", type: "copy" },
   { label: "Open GitHub Profile", hint: "github.com/mpecek2077", type: "url", url: "https://github.com/mpecek2077" },
   { label: "Open LinkedIn Profile", hint: "in/maksymilian-pecek", type: "url", url: "https://www.linkedin.com/in/maksymilian-pecek" },
@@ -17,6 +19,11 @@ const paletteActions = [
 ];
 
 const toastContainer = document.getElementById("toastContainer");
+const workspaceEl = document.getElementById("workspace");
+const inspectorEl = document.getElementById("projectInspector");
+const inspectorBadge = document.getElementById("inspectorBadge");
+const inspectorBody = document.getElementById("inspectorBody");
+const inspectorBackdrop = document.getElementById("inspectorBackdrop");
 const paletteModal = document.getElementById("commandPalette");
 const paletteInput = document.getElementById("paletteInput");
 const paletteList = document.getElementById("paletteList");
@@ -24,9 +31,12 @@ const lightboxModal = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
 const lightboxCaption = document.getElementById("lightboxCaption");
 
+let activeProjectIndex = null;
 let lastFocusedElement = null;
 let selectedPaletteIndex = 0;
 let filteredActions = [...paletteActions];
+let manualNavTarget = null;
+let manualNavTimer = null;
 
 function showToast(message) {
   if (!toastContainer) return;
@@ -34,9 +44,7 @@ function showToast(message) {
   item.className = "toast";
   item.textContent = message;
   toastContainer.appendChild(item);
-  setTimeout(() => {
-    item.remove();
-  }, 2600);
+  setTimeout(() => item.remove(), 2600);
 }
 
 async function copyEmail(email = EMAIL_ADDRESS) {
@@ -57,7 +65,7 @@ async function copyEmail(email = EMAIL_ADDRESS) {
   }
 }
 
-/* Keep local Kraków time synced without server dependencies */
+/* Keep local Kraków time synced without external API dependencies */
 function updateClock() {
   const clockEl = document.getElementById("krakowClock");
   if (!clockEl) return;
@@ -76,62 +84,91 @@ function updateClock() {
   }
 }
 
-function setFilter(domain) {
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const rows = document.querySelectorAll(".project-row");
-
-  filterButtons.forEach((btn) => {
-    const active = btn.dataset.filter === domain;
-    btn.classList.toggle("is-active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  });
-
-  rows.forEach((row) => {
-    const match = domain === "all" || row.dataset.category === domain;
-    row.hidden = !match;
+function setActiveNav(sectionId) {
+  document.querySelectorAll(".rail-link").forEach((link) => {
+    const isMatch = link.dataset.section === sectionId;
+    link.classList.toggle("is-active", isMatch);
+    if (isMatch) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   });
 }
 
-function setRowExpanded(row, expanded) {
-  const trigger = row.querySelector(".project-trigger");
-  const drawer = row.querySelector(".project-drawer");
-  const sign = row.querySelector(".proj-toggle");
-  if (!trigger || !drawer || !sign) return;
-
-  row.classList.toggle("is-open", expanded);
-  trigger.setAttribute("aria-expanded", String(expanded));
-  drawer.hidden = !expanded;
-  sign.textContent = expanded ? "−" : "+";
+function lockManualNav(sectionId) {
+  manualNavTarget = sectionId;
+  setActiveNav(sectionId);
+  clearTimeout(manualNavTimer);
+  // Hold highlight during smooth programmatic scroll; user wheel/touch/keys clear it immediately
+  manualNavTimer = setTimeout(() => {
+    manualNavTarget = null;
+  }, 950);
 }
 
-function openProjectByIndex(index) {
-  setFilter("all");
-  const targetRow = document.querySelector(`.project-row[data-project-index="${index}"]`);
-  if (!targetRow) return;
-
-  document.querySelectorAll(".project-row").forEach((row) => {
-    setRowExpanded(row, row === targetRow);
-  });
-
-  targetRow.scrollIntoView({ behavior: "smooth", block: "start" });
+function clearManualNav() {
+  if (!manualNavTarget) return;
+  manualNavTarget = null;
+  clearTimeout(manualNavTimer);
 }
 
-function initProjectLedger() {
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setFilter(btn.dataset.filter || "all"));
-  });
+function syncScrollSpy() {
+  if (manualNavTarget) return;
+  const sections = [...document.querySelectorAll("[data-section-panel]")];
+  if (sections.length === 0) return;
 
-  document.querySelectorAll(".project-row").forEach((row) => {
-    const trigger = row.querySelector(".project-trigger");
-    if (!trigger) return;
+  const doc = document.documentElement;
+  if (window.scrollY + window.innerHeight >= doc.scrollHeight - 18) {
+    setActiveNav("contact");
+    return;
+  }
 
-    trigger.addEventListener("click", () => {
-      const currentlyOpen = trigger.getAttribute("aria-expanded") === "true";
-      setRowExpanded(row, !currentlyOpen);
+  const threshold = window.innerHeight * 0.34;
+  let currentId = sections[0].getAttribute("data-section-panel");
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= threshold) {
+      currentId = section.getAttribute("data-section-panel");
+    }
+  }
+  if (currentId) setActiveNav(currentId);
+}
+
+function initScrollSpy() {
+  document.querySelectorAll(".rail-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetId = link.dataset.section;
+      if (targetId) lockManualNav(targetId);
     });
   });
 
-  document.querySelectorAll(".visual-tab").forEach((tab) => {
+  ["wheel", "touchstart"].forEach((evt) => {
+    window.addEventListener(evt, clearManualNav, { passive: true });
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
+      clearManualNav();
+    }
+  });
+
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        syncScrollSpy();
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+
+  syncScrollSpy();
+}
+
+function bindInspectorInteractions() {
+  if (!inspectorBody) return;
+
+  inspectorBody.querySelectorAll(".visual-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       const targetId = tab.dataset.targetImg;
       const img = targetId ? document.getElementById(targetId) : null;
@@ -149,6 +186,120 @@ function initProjectLedger() {
       if (tab.dataset.caption) img.dataset.caption = tab.dataset.caption;
     });
   });
+
+  inspectorBody.querySelectorAll("[data-lightbox]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const imgId = btn.dataset.imgId;
+      const img = imgId ? document.getElementById(imgId) : null;
+      if (img instanceof HTMLImageElement) {
+        openLightbox(img.src, img.alt, img.dataset.caption || img.alt);
+      }
+    });
+  });
+}
+
+function setFilter(domain) {
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const rows = document.querySelectorAll(".project-row");
+
+  filterButtons.forEach((btn) => {
+    const active = btn.dataset.filter === domain;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+  rows.forEach((row) => {
+    const match = domain === "all" || row.dataset.category === domain;
+    row.hidden = !match;
+  });
+}
+
+function updateProjectRowStates() {
+  document.querySelectorAll(".project-row").forEach((row) => {
+    const idx = Number(row.dataset.projectIndex);
+    const isActive = activeProjectIndex === idx;
+    const trigger = row.querySelector(".project-trigger");
+    const actionEl = row.querySelector(".proj-action");
+
+    row.classList.toggle("is-active", isActive);
+    trigger?.setAttribute("aria-expanded", String(isActive));
+    if (actionEl) actionEl.textContent = isActive ? "Active ←" : "Inspect →";
+  });
+}
+
+function openProjectInspector(index, { scrollProjectsIntoView = false } = {}) {
+  const template = document.getElementById(`tpl-project-${index}`);
+  if (!(template instanceof HTMLTemplateElement) || !inspectorBody || !workspaceEl || !inspectorEl) {
+    return;
+  }
+
+  setFilter("all");
+  activeProjectIndex = index;
+  updateProjectRowStates();
+
+  if (inspectorBadge) {
+    inspectorBadge.textContent = `PROJECT 0${index} / 0${TOTAL_PROJECTS}`;
+  }
+
+  inspectorBody.classList.remove("is-entering");
+  inspectorBody.innerHTML = "";
+  inspectorBody.appendChild(template.content.cloneNode(true));
+  // Trigger fresh panel fade animation when switching between projects
+  void inspectorBody.offsetWidth;
+  inspectorBody.classList.add("is-entering");
+
+  bindInspectorInteractions();
+  workspaceEl.classList.add("has-inspector");
+  inspectorEl.setAttribute("aria-hidden", "false");
+  inspectorEl.scrollTop = 0;
+
+  if (inspectorBackdrop) {
+    inspectorBackdrop.hidden = false;
+  }
+
+  if (scrollProjectsIntoView) {
+    const targetRow = document.querySelector(`.project-row[data-project-index="${index}"]`);
+    targetRow?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+function closeProjectInspector() {
+  if (activeProjectIndex === null) return;
+  activeProjectIndex = null;
+  updateProjectRowStates();
+  workspaceEl?.classList.remove("has-inspector");
+  inspectorEl?.setAttribute("aria-hidden", "true");
+  if (inspectorBackdrop) inspectorBackdrop.hidden = true;
+}
+
+function initProjectLedger() {
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setFilter(btn.dataset.filter || "all"));
+  });
+
+  document.querySelectorAll(".project-row").forEach((row) => {
+    const trigger = row.querySelector(".project-trigger");
+    const idx = Number(row.dataset.projectIndex);
+    if (!trigger || !idx) return;
+
+    trigger.addEventListener("click", () => {
+      if (activeProjectIndex === idx) closeProjectInspector();
+      else openProjectInspector(idx);
+    });
+  });
+
+  document.getElementById("inspectorClose")?.addEventListener("click", closeProjectInspector);
+  inspectorBackdrop?.addEventListener("click", closeProjectInspector);
+
+  document.getElementById("inspectorPrev")?.addEventListener("click", () => {
+    const prev = activeProjectIndex && activeProjectIndex > 1 ? activeProjectIndex - 1 : TOTAL_PROJECTS;
+    openProjectInspector(prev);
+  });
+
+  document.getElementById("inspectorNext")?.addEventListener("click", () => {
+    const next = activeProjectIndex && activeProjectIndex < TOTAL_PROJECTS ? activeProjectIndex + 1 : 1;
+    openProjectInspector(next);
+  });
 }
 
 function openLightbox(src, alt, caption) {
@@ -162,12 +313,11 @@ function openLightbox(src, alt, caption) {
 }
 
 function closeLightbox() {
-  if (!lightboxModal || lightboxModal.hidden) return;
+  if (!lightboxModal || lightboxModal.hidden) return false;
   lightboxModal.hidden = true;
   if (lightboxImg) lightboxImg.src = "";
-  if (lastFocusedElement instanceof HTMLElement) {
-    lastFocusedElement.focus();
-  }
+  if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
+  return true;
 }
 
 function renderPaletteList() {
@@ -214,19 +364,20 @@ function openPalette() {
 }
 
 function closePalette() {
-  if (!paletteModal || paletteModal.hidden) return;
+  if (!paletteModal || paletteModal.hidden) return false;
   paletteModal.hidden = true;
-  if (lastFocusedElement instanceof HTMLElement) {
-    lastFocusedElement.focus();
-  }
+  if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
+  return true;
 }
 
 function executePaletteAction(action) {
   closePalette();
   if (action.type === "section" && action.target) {
+    if (action.id) lockManualNav(action.id);
     document.querySelector(action.target)?.scrollIntoView({ behavior: "smooth" });
   } else if (action.type === "project" && action.index) {
-    openProjectByIndex(action.index);
+    lockManualNav("projects");
+    openProjectInspector(action.index, { scrollProjectsIntoView: true });
   } else if (action.type === "copy") {
     copyEmail();
   } else if (action.type === "url" && action.url) {
@@ -239,16 +390,6 @@ function initModalsAndShortcuts() {
   document.getElementById("copyEmailRail")?.addEventListener("click", () => copyEmail());
   document.getElementById("copyEmailFooter")?.addEventListener("click", () => copyEmail());
   document.getElementById("lightboxClose")?.addEventListener("click", closeLightbox);
-
-  document.querySelectorAll("[data-lightbox]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const imgId = btn.dataset.imgId;
-      const img = imgId ? document.getElementById(imgId) : null;
-      if (img instanceof HTMLImageElement) {
-        openLightbox(img.src, img.alt, img.dataset.caption || img.alt);
-      }
-    });
-  });
 
   paletteModal?.addEventListener("click", (event) => {
     if (event.target === paletteModal) closePalette();
@@ -287,8 +428,9 @@ function initModalsAndShortcuts() {
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      closePalette();
-      closeLightbox();
+      if (closeLightbox()) return;
+      if (closePalette()) return;
+      closeProjectInspector();
       return;
     }
 
@@ -302,7 +444,6 @@ function initModalsAndShortcuts() {
     const activeTag = document.activeElement?.tagName;
     const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA";
     if (isTyping || event.ctrlKey || event.metaKey || event.altKey) return;
-
     if (!paletteModal?.hidden || !lightboxModal?.hidden) return;
 
     if (event.key === "/") {
@@ -311,30 +452,16 @@ function initModalsAndShortcuts() {
     } else if (event.key.toLowerCase() === "c") {
       copyEmail();
     } else if (["1", "2", "3", "4"].includes(event.key)) {
-      openProjectByIndex(Number(event.key));
+      lockManualNav("projects");
+      openProjectInspector(Number(event.key), { scrollProjectsIntoView: true });
+    } else if (activeProjectIndex !== null && event.key === "ArrowRight") {
+      const next = activeProjectIndex < TOTAL_PROJECTS ? activeProjectIndex + 1 : 1;
+      openProjectInspector(next);
+    } else if (activeProjectIndex !== null && event.key === "ArrowLeft") {
+      const prev = activeProjectIndex > 1 ? activeProjectIndex - 1 : TOTAL_PROJECTS;
+      openProjectInspector(prev);
     }
   });
-}
-
-function initScrollSpy() {
-  const navLinks = document.querySelectorAll(".rail-link");
-  const sections = document.querySelectorAll("[data-section-panel]");
-  if (!("IntersectionObserver" in window) || sections.length === 0) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const activeId = entry.target.getAttribute("data-section-panel");
-        navLinks.forEach((link) => {
-          link.classList.toggle("is-active", link.dataset.section === activeId);
-        });
-      });
-    },
-    { rootMargin: "-20% 0px -65% 0px" }
-  );
-
-  sections.forEach((section) => observer.observe(section));
 }
 
 updateClock();
