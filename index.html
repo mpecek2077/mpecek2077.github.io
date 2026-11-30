@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maksymilian Pęcek | Software Engineering, QA &amp; Cloud</title>
+  <meta name="description" content="Portfolio of Maksymilian Pęcek — 4th-year Applied Computer Science student at Cracow University of Technology. Java 21, Spring Boot, TypeScript, Next.js, Docker, Microsoft Azure, Testcontainers, and Playwright." />
+  <meta property="og:title" content="Maksymilian Pęcek | Software Engineering, QA &amp; Cloud" />
+  <meta property="og:description" content="Full-stack web apps, Java 21 / Spring Boot backends, Azure IaC, and automated testing projects." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mpecek2077.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Maksymilian Pęcek",
+      "jobTitle": "Applied Computer Science Student (B.Eng.)",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Cracow University of Technology"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kraków",
+        "addressCountry": "PL"
+      },
+      "email": "mailto:pecekmaksymilian@gmail.com",
+      "url": "https://mpecek2077.github.io/",
+      "sameAs": [
+        "https://github.com/mpecek2077",
+        "https://www.linkedin.com/in/maksymilian-pecek"
+      ],
+      "knowsAbout": [
+        "Java 21",
+        "Spring Boot",
+        "TypeScript",
+        "Next.js",
+        "React",
+        "PostgreSQL",
+        "MySQL",
+        "Docker",
+        "Microsoft Azure",
+        "Terraform",
+        "Playwright",
+        "Testcontainers",
+        "n8n"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary">
+      <a class="brand" href="#top">MP<span>.</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Stack</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="status-pill">Kraków, Poland · Open to Hybrid &amp; Remote Roles</div>
+      <h1>Maksymilian Pęcek</h1>
+      <p class="hero-subtitle">
+        Applied Computer Science Student (B.Eng.) &amp; IT Technician focusing on
+        <strong>Software Engineering</strong>, <strong>QA Automation</strong>, and <strong>Cloud Infrastructure</strong>.
+      </p>
+      <p class="hero-summary">
+        4th-year student at Cracow University of Technology (graduating Jan 2027, GPA 4.24/5.0).
+        I build containerized Java/Spring Boot and TypeScript/Next.js applications backed by real
+        integration &amp; E2E tests, provision modular Microsoft Azure infrastructure with OpenTofu/SOPS,
+        and automate workflows with n8n and local LLMs.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/mpecek2077" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/maksymilian-pecek" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-email="pecekmaksymilian@gmail.com">Copy Email</button>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2>Featured Projects</h2>
+        <p class="muted">Four original repositories spanning backend, full-stack, cloud IaC, and offline-first web.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card project-card">
+          <div class="card-top">
+            <h3>Budget Split</h3>
+            <span class="tag tag-accent">Java 21 · QA</span>
+          </div>
+          <p>
+            Full-stack personal budget and group debt manager independently upgraded from an academic project to production QA standards: stateless JWT auth, REST &amp; GraphQL APIs, WebSockets, Swagger/OpenAPI, Testcontainers (MySQL 8.4), Playwright E2E, and ~82.5% JaCoCo coverage tracked in SonarCloud.
+          </p>
+          <div class="tech-row">
+            <span>Java 21</span>
+            <span>Spring Boot 4</span>
+            <span>MySQL</span>
+            <span>Testcontainers</span>
+            <span>Playwright</span>
+            <span>Docker</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/mpecek2077/budget-split" target="_blank" rel="noopener">Source on GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="card-top">
+            <h3>FLYDES - 3D Parts Platform</h3>
+            <span class="tag tag-accent">B.Eng. Thesis</span>
+          </div>
+          <p>
+            E-commerce and B2B platform for configuring, pricing, and ordering custom 3D-printed automotive parts. Includes an interactive 3D viewer, server-verified checkout pricing, custom STL/OBJ/3MF uploads stored outside <code>public/</code>, Prisma migrations, Auth.js v5, and smoke tests.
+          </p>
+          <div class="tech-row">
+            <span>Next.js 16</span>
+            <span>TypeScript</span>
+            <span>Prisma</span>
+            <span>PostgreSQL</span>
+            <span>Docker</span>
+          </div>
+          <div class="card-links">
+            <a href="https://praca-inzynierska-gamma.vercel.app/" target="_blank" rel="noopener">Live Demo →</a>
+            <a href="https://github.com/mpecek2077/Bachelor-of-Engineering-Thesis" target="_blank" rel="noopener">Source on GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="card-top">
+            <h3>Azure Shared Cloud Infrastructure</h3>
+            <span class="tag">IaC · Security</span>
+          </div>
+          <p>
+            Modular Microsoft Azure shared cloud foundation provisioned with OpenTofu / Terraform. Implements Azure Key Vault in strict RBAC mode with SOPS-encrypted secrets in Git, remote tfstate, private VNet subnets, opt-in ACR with Managed Identity, Log Analytics ingestion caps, and FinOps budget alerts.
+          </p>
+          <div class="tech-row">
+            <span>OpenTofu</span>
+            <span>Terraform</span>
+            <span>Azure</span>
+            <span>Key Vault</span>
+            <span>SOPS</span>
+            <span>RBAC</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/mpecek2077/azure-terraform-infra" target="_blank" rel="noopener">Source on GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="card-top">
+            <h3>Training Tracker</h3>
+            <span class="tag">Offline PWA</span>
+          </div>
+          <p>
+            Zero-dependency offline-first workout and calisthenics progression tracker built with native ES modules. Features a network-first Service Worker, custom SVG progression charts, resilient Hevy CSV parser with deduplication, JSON backup/export, and Node.js unit tests in GitHub Actions.
+          </p>
+          <div class="tech-row">
+            <span>JavaScript</span>
+            <span>PWA</span>
+            <span>Service Worker</span>
+            <span>SVG</span>
+            <span>GitHub Actions</span>
+          </div>
+          <div class="card-links">
+            <a href="https://mpecek2077.github.io/training-tracker/" target="_blank" rel="noopener">Live Demo →</a>
+            <a href="https://github.com/mpecek2077/training-tracker" target="_blank" rel="noopener">Source on GitHub →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="section-head">
+        <h2>Experience &amp; Education</h2>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Work Experience</h3>
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <strong>IT Intern</strong>
+              <span>07.2026 - 08.2026</span>
+            </div>
+            <div class="timeline-org">Digitalization Center, Cracow University of Technology</div>
+            <ul>
+              <li>Configured and evaluated local LLMs (<code>llama.cpp</code>, Jan AI) with prompts enforcing strict JSON output.</li>
+              <li>Built automated <code>n8n</code> workflows (REST APIs) routing user input to local AI services.</li>
+              <li>Diagnosed and resolved local server bottlenecks affecting stability and throughput.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <strong>Customer Service &amp; Logistics</strong>
+              <span>09.2022 - 08.2025</span>
+            </div>
+            <div class="timeline-org">Albert Heijn (Netherlands), Ampol Kraków, Biedronka</div>
+            <ul>
+              <li>Performed quality and inventory checks, detected stock discrepancies, and handled operational escalations.</li>
+              <li>Collaborated daily in English (C1) across international teams and supported staff onboarding.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Education</h3>
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <strong>B.Eng. in Applied Computer Science</strong>
+              <span>10.2023 - 01.2027 (exp.)</span>
+            </div>
+            <div class="timeline-org">Cracow University of Technology</div>
+            <ul>
+              <li>GPA: <strong>4.24 / 5.0</strong> overall (<strong>4.60</strong> in the latest semester).</li>
+              <li>Thesis: "Design and implementation of an e-commerce platform for configuration and order management".</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <strong>IT Technician</strong>
+              <span>09.2019 - 06.2023</span>
+            </div>
+            <div class="timeline-org">A. Średniawski Technical High School, Myślenice</div>
+            <ul>
+              <li>Foundation in computer networking, Linux/Windows administration, diagnostics, and programming.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-head">
+        <h2>Core Stack</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="card skill-card">
+          <h3>Backend &amp; Data</h3>
+          <p>Java 21, Spring Boot, TypeScript, Node.js, Python, PostgreSQL, MySQL, Prisma, REST API, GraphQL, WebSockets</p>
+        </div>
+        <div class="card skill-card">
+          <h3>Testing &amp; QA</h3>
+          <p>JUnit 5, Testcontainers, Playwright (E2E), JaCoCo, SonarCloud, Postman, OpenAPI / Swagger</p>
+        </div>
+        <div class="card skill-card">
+          <h3>Cloud &amp; DevOps</h3>
+          <p>Microsoft Azure, Terraform / OpenTofu, Azure Key Vault, SOPS, Docker, Nginx, Linux, Git, GitHub Actions</p>
+        </div>
+        <div class="card skill-card">
+          <h3>Frontend &amp; AI Automation</h3>
+          <p>Next.js, React, HTML, CSS/SCSS, n8n workflows, local LLMs (llama.cpp, Jan AI), JSON prompting</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Maksymilian Pęcek</strong>
+        <p class="muted">Kraków, Poland · English (C1), Polish (native)</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:pecekmaksymilian@gmail.com">pecekmaksymilian@gmail.com</a>
+        <a href="https://github.com/mpecek2077" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/maksymilian-pecek" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
