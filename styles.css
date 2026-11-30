@@ -453,6 +453,10 @@ kbd {
   max-width: 78ch;
   color: var(--text-muted);
   font-size: 0.98rem;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .spec-strip {
@@ -1027,6 +1031,10 @@ kbd {
   margin: 0 0 18px;
   color: var(--text-muted);
   font-size: 0.92rem;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .insp-section h4 {
@@ -1044,6 +1052,13 @@ kbd {
   padding-left: 18px;
   color: var(--text-muted);
   font-size: 0.89rem;
+}
+
+.decision-list li {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .decision-list li + li {
@@ -1214,6 +1229,13 @@ kbd {
   padding-left: 18px;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+.ledger-body li {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .ledger-body li + li {
@@ -1717,6 +1739,15 @@ body.is-compact .contact-block {
 }
 
 @media (max-width: 680px) {
+  .lead-copy,
+  .insp-lead,
+  .decision-list li,
+  .ledger-body li {
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+
   .ledger-row,
   .matrix-row {
     grid-template-columns: 1fr;

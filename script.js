@@ -37,8 +37,8 @@ const I18N = {
     copyEmail: "Copy email",
     tagOverview: "01 / OVERVIEW",
     noteOverview: "B.Eng. Candidate · Cracow University of Technology",
-    heroHtml: "Engineering reliable <em>backend</em> systems, automated <em>QA</em> suites, and reproducible <em>cloud</em> infrastructure.",
-    leadCopy: "4th-year Applied Computer Science student (expected graduation Jan 2027, GPA 4.24/5.0, 4.60 latest semester) and certified IT Technician. I build containerized Java 21 / Spring Boot and TypeScript / Next.js applications verified with real Testcontainers & Playwright runs, provision modular Microsoft Azure environments with OpenTofu/SOPS, and automate n8n + local LLM pipelines.",
+    heroHtml: "Applied CS student building tested <em>backend</em> apps, automated <em>QA</em>, and <em>cloud</em> setups.",
+    leadCopy: "4th-year Applied Computer Science student (expected graduation Jan 2027, GPA 4.24/5.0, 4.60 latest semester) and certified IT Technician. I build containerized Java 21 / Spring Boot and TypeScript / Next.js applications verified with real Testcontainers & Playwright runs, configure Microsoft Azure infrastructure with OpenTofu/SOPS, and build n8n + local LLM automations.",
     specGpaLabel: "GPA · Last Sem",
     specThesisLabel: "B.Eng. Thesis",
     specLangLabel: "Languages",
@@ -67,7 +67,7 @@ const I18N = {
     expOps1: "Executed quality and inventory audits, detected stock discrepancies, and handled operational escalations.",
     expOps2: "Collaborated daily in English (C1) across international teams and supported new-hire onboarding.",
     eduUniDate: "10.2023 - 01.2027 (exp.)",
-    eduUniRole: "B.Eng. in Applied Computer Science",
+    eduUniRole: "Applied Computer Science (B.Eng. student)",
     eduUniOrg: "Cracow University of Technology",
     eduUni1: "GPA: <strong>4.24 / 5.0</strong> overall (<strong>4.60</strong> in the latest semester).",
     eduUni2: "Thesis: \"Design and implementation of an e-commerce platform for configuration and order management\".",
@@ -75,14 +75,14 @@ const I18N = {
     eduHsOrg: "A. Średniawski Technical High School, Myślenice",
     eduHs1: "Core training in computer networking, Linux/Windows system administration, diagnostics, and programming.",
     tagStack: "04 / TECHNICAL MATRIX",
-    noteStack: "Core technologies used across production-minded projects",
+    noteStack: "Technologies used across my projects and internship",
     stackBackend: "Backend & Data",
     stackQa: "Testing & QA",
     stackCloud: "Cloud & DevOps",
     stackFrontend: "Frontend & AI",
     stackFrontendVal: "Next.js 16 · React 19 · HTML5 · CSS / SCSS · n8n · Local LLMs (llama.cpp, Jan AI) · Strict JSON Prompting",
     tagContact: "05 / CONTACT",
-    noteContact: "Available for Junior Backend / QA Automation / DevOps roles",
+    noteContact: "Open to Intern / Junior roles in Backend, QA Automation, or Cloud",
     contactLead: "Direct contact",
     copyAddress: "Copy address [C]",
     footerLoc: "Maksymilian Pęcek · Kraków, Poland",
@@ -123,10 +123,10 @@ const I18N = {
     quickJump: "Szybki skok",
     copyEmail: "Kopiuj e-mail",
     tagOverview: "01 / PRZEGLĄD",
-    noteOverview: "Student inżynierii · Politechnika Krakowska",
-    heroHtml: "Projektuję niezawodne systemy <em>backendowe</em>, automatyczne testy <em>QA</em> i powtarzalną infrastrukturę <em>chmurową</em>.",
-    leadCopy: "Student 4. roku Informatyki Stosowanej (planowana obrona 01.2027, średnia 4,24/5,0, ostatni semestr 4,60) oraz Technik Informatyk. Buduję skonteneryzowane aplikacje w Java 21 / Spring Boot i TypeScript / Next.js z testami Testcontainers i Playwright, stawiam modułową infrastrukturę Azure w OpenTofu/SOPS oraz automatyzuję workflow w n8n z lokalnymi modelami LLM.",
-    specGpaLabel: "Średnia · Semestr",
+    noteOverview: "Informatyka Stosowana (inż.) · Politechnika Krakowska",
+    heroHtml: "Student informatyki tworzący testowane aplikacje <em>webowe</em>, testy <em>QA</em> i konfiguracje <em>chmurowe</em>.",
+    leadCopy: "Student 4. roku Informatyki Stosowanej (planowana obrona 01.2027, średnia 4,24/5,0, ostatni semestr 4,60) oraz Technik Informatyk. Tworzę skonteneryzowane aplikacje w Java 21 / Spring Boot oraz TypeScript / Next.js z testami Testcontainers i Playwright, konfiguruję infrastrukturę Azure w OpenTofu/SOPS i buduję automatyzacje w n8n z lokalnymi modelami LLM.",
+    specGpaLabel: "Średnia · Ost. sem.",
     specThesisLabel: "Praca inż.",
     specLangLabel: "Języki",
     specReposSub: "4 repo",
@@ -154,7 +154,7 @@ const I18N = {
     expOps1: "Kontrola jakości i stanów magazynowych, wykrywanie rozbieżności oraz obsługa zgłoszeń operacyjnych.",
     expOps2: "Codzienna współpraca po angielsku (C1) w zespole międzynarodowym oraz wdrażanie nowych pracowników.",
     eduUniDate: "10.2023 - 01.2027 (plan.)",
-    eduUniRole: "Inżynier Informatyki Stosowanej",
+    eduUniRole: "Informatyka Stosowana (studia inżynierskie)",
     eduUniOrg: "Politechnika Krakowska",
     eduUni1: "Średnia ocen: <strong>4.24 / 5.0</strong> (<strong>4.60</strong> w ostatnim semestrze).",
     eduUni2: "Praca inżynierska: \"Projekt i implementacja platformy e-commerce do konfiguracji oraz obsługi zamówień\".",
@@ -162,14 +162,14 @@ const I18N = {
     eduHsOrg: "Zespół Szkół im. A. Średniawskiego, Myślenice",
     eduHs1: "Podstawy sieci komputerowych, administracji Linux/Windows, diagnostyki sprzętu i programowania.",
     tagStack: "04 / MACIERZ TECHNOLOGII",
-    noteStack: "Narzędzia używane w projektach o wysokim rygorze jakości",
+    noteStack: "Technologie używane w moich projektach i podczas stażu",
     stackBackend: "Backend i bazy",
     stackQa: "Testy i QA",
     stackCloud: "Chmura i DevOps",
     stackFrontend: "Frontend i AI",
     stackFrontendVal: "Next.js 16 · React 19 · HTML5 · CSS / SCSS · n8n · Lokalne LLM (llama.cpp, Jan AI) · Strict JSON",
     tagContact: "05 / KONTAKT",
-    noteContact: "Dostępny na stanowiska Junior Backend / QA Automation / DevOps",
+    noteContact: "Szukam stażu lub roli Junior (Backend, QA Automation, Cloud / DevOps)",
     contactLead: "Kontakt bezpośredni",
     copyAddress: "Kopiuj adres [C]",
     footerLoc: "Maksymilian Pęcek · Kraków, Polska",
@@ -192,7 +192,7 @@ const I18N = {
     p3Title: "Azure Shared Cloud Infrastructure",
     p3Takeaway: "Modułowa baza OpenTofu / Terraform: Key Vault RBAC, sekrety SOPS w Gicie oraz limity FinOps",
     p4Title: "Training Tracker",
-    p4Takeaway: "Bez-zależnościowa aplikacja PWA offline-first z wykresami SVG i parserem CSV z Hevy"
+    p4Takeaway: "Lekka aplikacja PWA offline-first bez zewnętrznych bibliotek, z wykresami SVG i parserem CSV z Hevy"
   }
 };
 
@@ -205,7 +205,7 @@ const PROJECTS = {
     en: {
       kicker: "BACKEND & QA ENGINEERING",
       title: "Budget Split",
-      lead: "Full-stack personal finance and group expense manager independently hardened from a university build to production QA discipline: stateless JWT auth, dual REST + GraphQL APIs, WebSocket updates, OpenAPI contracts, and reproducible Docker Compose environments.",
+      lead: "Full-stack personal finance and group expense manager independently extended from a university project with automated testing: stateless JWT auth, REST + GraphQL APIs, WebSocket updates, OpenAPI contracts, and Docker Compose.",
       decisions: [
         "<strong>Real database integration tests:</strong> Suites spin up ephemeral <code>MySQL 8.4</code> via Testcontainers instead of H2 mocks, catching real dialect and constraint edge cases.",
         "<strong>Automated quality gate:</strong> Enforced ~82.5% JaCoCo line coverage tracked in SonarCloud alongside deterministic Playwright E2E flows."
@@ -214,7 +214,7 @@ const PROJECTS = {
     pl: {
       kicker: "BACKEND I AUTOMATYZACJA QA",
       title: "Budget Split",
-      lead: "System do budżetu osobistego i rozliczeń grupowych rozwinięty ze studenckiego zaliczenia do standardu produkcyjnego QA: bezstanowe JWT, równoległe API REST i GraphQL, aktualizacje WebSocket, dokumentacja OpenAPI i konteneryzacja Docker Compose.",
+      lead: "Aplikacja do budżetu osobistego i rozliczeń grupowych rozbudowana po studiach o testy automatyczne i CI: bezstanowe JWT, API REST i GraphQL, aktualizacje WebSocket, dokumentacja OpenAPI i Docker Compose.",
       decisions: [
         "<strong>Testy na prawdziwej bazie danych:</strong> Integracja stawia efemeryczne kontenery <code>MySQL 8.4</code> przez Testcontainers zamiast mocków H2, wyłapując realne błędy dialektu SQL.",
         "<strong>Bramka jakości CI:</strong> Utrzymane ~82,5% pokrycia linii JaCoCo monitorowane w SonarCloud oraz deterministyczne testy E2E w Playwright."
@@ -313,7 +313,7 @@ const PROJECTS = {
     en: {
       kicker: "CLOUD INFRASTRUCTURE · IAC",
       title: "Azure Shared Cloud Infrastructure",
-      lead: "Production-minded Azure shared landing zone authored in HCL for OpenTofu / Terraform. Engineered around zero-plaintext secrets in Git, strict least-privilege RBAC, private network boundaries, and explicit student/team cost guardrails.",
+      lead: "Modular Microsoft Azure infrastructure template written in HCL for OpenTofu / Terraform, focused on encrypted secrets in Git, strict RBAC, private VNet boundaries, and student/team cost guardrails.",
       decisions: [
         "<strong>Security model:</strong> Azure Key Vault runs in strict RBAC mode backed by SOPS-encrypted secrets in version control and passwordless Managed Identity (<code>AcrPull</code>).",
         "<strong>FinOps guardrails:</strong> Enforces Log Analytics daily ingestion caps, modular opt-in ACR + Bastion toggles, remote state locking, and automated budget alerts."
@@ -322,7 +322,7 @@ const PROJECTS = {
     pl: {
       kicker: "INFRASTRUKTURA CHMUROWA · IAC",
       title: "Azure Shared Cloud Infrastructure",
-      lead: "Modułowa baza chmurowa dla Microsoft Azure napisana w HCL pod OpenTofu / Terraform. Zbudowana z myślą o zerowej liczbie jawnych sekretów w Gicie, ścisłym RBAC, prywatnej sieci VNet oraz twardych limitach kosztów FinOps.",
+      lead: "Modułowy szablon infrastruktury Microsoft Azure w HCL (OpenTofu / Terraform), skupiony na szyfrowaniu sekretów w Gicie, ścisłym RBAC, prywatnej sieci VNet oraz limitach kosztów FinOps.",
       decisions: [
         "<strong>Model bezpieczeństwa:</strong> Azure Key Vault działa w trybie RBAC z sekretami szyfrowanymi SOPS w repozytorium oraz bezhasłową tożsamością Managed Identity (<code>AcrPull</code>).",
         "<strong>Limity FinOps:</strong> Dzienne limity logów w Log Analytics, opcjonalne moduły ACR i Bastion, blokada zdalnego pliku <code>tfstate</code> i automatyczne alerty budżetowe."
@@ -361,7 +361,7 @@ const PROJECTS = {
       ]
     },
     pl: {
-      kicker: "OFFLINE-FIRST PWA · ZERO ZALEŻNOŚCI",
+      kicker: "OFFLINE-FIRST PWA · VANILLA JS",
       title: "Training Tracker",
       lead: "Aplikacja offline-first do śledzenia progresu siłowego i kalisteniki stworzona całkowicie bez frameworków i bundlera. Wykorzystuje natywne moduły ES, Service Worker network-first, ręcznie pisane wykresy SVG oraz pełny eksport JSON/CSV.",
       decisions: [
