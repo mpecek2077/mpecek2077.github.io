@@ -1,11 +1,12 @@
 const EMAIL_ADDRESS = "pecekmaksymilian@gmail.com";
 const TOTAL_PROJECTS = 4;
+const SCRAMBLE_GLYPHS = "0123456789/#:-_";
 
 const paletteActions = [
   { label: "Go to Overview", hint: "Section 01", type: "section", target: "#overview", id: "overview" },
   { label: "Go to Selected Work", hint: "Section 02", type: "section", target: "#projects", id: "projects" },
   { label: "Inspect 01: Budget Split", hint: "Java 21 · QA", type: "project", index: 1 },
-  { label: "Inspect 02: FLYDES — 3D Parts Platform", hint: "B.Eng. Thesis", type: "project", index: 2 },
+  { label: "Inspect 02: FLYDES - 3D Parts Platform", hint: "B.Eng. Thesis", type: "project", index: 2 },
   { label: "Inspect 03: Azure Shared Cloud Infrastructure", hint: "OpenTofu · RBAC", type: "project", index: 3 },
   { label: "Inspect 04: Training Tracker", hint: "Offline PWA", type: "project", index: 4 },
   { label: "Go to Experience & Education", hint: "Section 03", type: "section", target: "#experience", id: "experience" },
@@ -24,6 +25,7 @@ const inspectorEl = document.getElementById("projectInspector");
 const inspectorBadge = document.getElementById("inspectorBadge");
 const inspectorBody = document.getElementById("inspectorBody");
 const inspectorBackdrop = document.getElementById("inspectorBackdrop");
+const scrollProgressBar = document.getElementById("scrollProgressBar");
 const paletteModal = document.getElementById("commandPalette");
 const paletteInput = document.getElementById("paletteInput");
 const paletteList = document.getElementById("paletteList");
@@ -38,6 +40,10 @@ let filteredActions = [...paletteActions];
 let manualNavTarget = null;
 let manualNavTimer = null;
 
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function showToast(message) {
   if (!toastContainer) return;
   const item = document.createElement("div");
@@ -47,7 +53,51 @@ function showToast(message) {
   setTimeout(() => item.remove(), 2600);
 }
 
+function flashKeycap(selector) {
+  const keycap = document.querySelector(selector);
+  if (!(keycap instanceof HTMLElement)) return;
+  keycap.classList.remove("kbd-flash");
+  void keycap.offsetWidth;
+  keycap.classList.add("kbd-flash");
+  setTimeout(() => keycap.classList.remove("kbd-flash"), 240);
+}
+
+/* Technical monospace decode effect for inspector headers */
+function scrambleText(el, finalText, durationMs = 240) {
+  if (!(el instanceof HTMLElement)) return;
+  if (prefersReducedMotion()) {
+    el.textContent = finalText;
+    return;
+  }
+
+  const start = performance.now();
+  const len = finalText.length;
+
+  function step(now) {
+    const progress = Math.min(1, (now - start) / durationMs);
+    const resolved = Math.floor(progress * len);
+    let out = "";
+    for (let i = 0; i < len; i++) {
+      const ch = finalText[i];
+      if (i < resolved || ch === " " || ch === "·") {
+        out += ch;
+      } else {
+        out += SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)];
+      }
+    }
+    el.textContent = out;
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      el.textContent = finalText;
+    }
+  }
+
+  requestAnimationFrame(step);
+}
+
 async function copyEmail(email = EMAIL_ADDRESS) {
+  flashKeycap("#copyEmailRail kbd");
   try {
     await navigator.clipboard.writeText(email);
     showToast(`Copied: ${email}`);
@@ -84,6 +134,13 @@ function updateClock() {
   }
 }
 
+function updateScrollProgress() {
+  if (!scrollProgressBar) return;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  scrollProgressBar.style.transform = `scaleY(${ratio.toFixed(4)})`;
+}
+
 function setActiveNav(sectionId) {
   document.querySelectorAll(".rail-link").forEach((link) => {
     const isMatch = link.dataset.section === sectionId;
@@ -110,6 +167,7 @@ function clearManualNav() {
 }
 
 function syncScrollSpy() {
+  updateScrollProgress();
   if (manualNavTarget) return;
   const sections = [...document.querySelectorAll("[data-section-panel]")];
   if (sections.length === 0) return;
@@ -163,6 +221,17 @@ function initScrollSpy() {
   );
 
   syncScrollSpy();
+}
+
+function initSpotlights() {
+  if (prefersReducedMotion() || window.matchMedia("(pointer: coarse)").matches) return;
+  document.addEventListener("pointermove", (event) => {
+    const target = event.target instanceof Element ? event.target.closest("[data-spotlight]") : null;
+    if (!(target instanceof HTMLElement)) return;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    target.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  });
 }
 
 function bindInspectorInteractions() {
@@ -237,16 +306,20 @@ function openProjectInspector(index, { scrollProjectsIntoView = false } = {}) {
   activeProjectIndex = index;
   updateProjectRowStates();
 
-  if (inspectorBadge) {
-    inspectorBadge.textContent = `PROJECT 0${index} / 0${TOTAL_PROJECTS}`;
-  }
-
   inspectorBody.classList.remove("is-entering");
   inspectorBody.innerHTML = "";
   inspectorBody.appendChild(template.content.cloneNode(true));
-  // Trigger fresh panel fade animation when switching between projects
+  // Reflow before re-adding class ensures staggered entrance plays smoothly between switches
   void inspectorBody.offsetWidth;
   inspectorBody.classList.add("is-entering");
+
+  if (inspectorBadge) {
+    scrambleText(inspectorBadge, `PROJECT 0${index} / 0${TOTAL_PROJECTS}`, 220);
+  }
+  const kickerEl = inspectorBody.querySelector(".insp-kicker");
+  if (kickerEl) {
+    scrambleText(kickerEl, kickerEl.textContent || "", 260);
+  }
 
   bindInspectorInteractions();
   workspaceEl.classList.add("has-inspector");
@@ -354,6 +427,7 @@ function renderPaletteList() {
 
 function openPalette() {
   if (!paletteModal || !paletteInput) return;
+  flashKeycap("#openPaletteBtn kbd");
   lastFocusedElement = document.activeElement;
   paletteModal.hidden = false;
   paletteInput.value = "";
@@ -469,3 +543,4 @@ setInterval(updateClock, 1000);
 initProjectLedger();
 initModalsAndShortcuts();
 initScrollSpy();
+initSpotlights();
