@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0b0f17" />
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#7c5cff" stroke-width="3" />
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#e6edf7" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">MP</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#0b0b0a" />
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#2a2a26" stroke-width="2" />
+  <text x="11" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="600" letter-spacing="-1" fill="#efeee9">MP</text>
+  <rect x="46" y="34" width="7" height="7" fill="#e07a3c" />
 </svg>

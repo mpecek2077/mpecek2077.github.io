@@ -10,6 +10,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mpecek2077.github.io/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
     {
@@ -51,229 +54,580 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav-inner" aria-label="Primary">
-      <a class="brand" href="#top">MP<span>.</span></a>
-      <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Stack</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <div class="status-pill">Kraków, Poland · Open to Hybrid &amp; Remote Roles</div>
-      <h1>Maksymilian Pęcek</h1>
-      <p class="hero-subtitle">
-        Applied Computer Science Student (B.Eng.) &amp; IT Technician focusing on
-        <strong>Software Engineering</strong>, <strong>QA Automation</strong>, and <strong>Cloud Infrastructure</strong>.
-      </p>
-      <p class="hero-summary">
-        4th-year student at Cracow University of Technology (graduating Jan 2027, GPA 4.24/5.0).
-        I build containerized Java/Spring Boot and TypeScript/Next.js applications backed by real
-        integration &amp; E2E tests, provision modular Microsoft Azure infrastructure with OpenTofu/SOPS,
-        and automate workflows with n8n and local LLMs.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/mpecek2077" target="_blank" rel="noopener">GitHub Profile</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/maksymilian-pecek" target="_blank" rel="noopener">LinkedIn</a>
-        <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-email="pecekmaksymilian@gmail.com">Copy Email</button>
-      </div>
-    </section>
+  <div class="shell">
+    <aside class="rail" aria-label="Profile navigation and metadata">
+      <div class="rail-inner">
+        <div class="rail-top">
+          <a class="monogram" href="#overview">
+            <span class="monogram-mark" aria-hidden="true">MP</span>
+            <span>PORTFOLIO</span>
+          </a>
+          <span class="clock" id="krakowClock" aria-label="Local time in Kraków">--:--:-- CET</span>
+        </div>
 
-    <section id="projects" class="section">
-      <div class="section-head">
-        <h2>Featured Projects</h2>
-        <p class="muted">Four original repositories spanning backend, full-stack, cloud IaC, and offline-first web.</p>
-      </div>
-
-      <div class="projects-grid">
-        <article class="card project-card">
-          <div class="card-top">
-            <h3>Budget Split</h3>
-            <span class="tag tag-accent">Java 21 · QA</span>
-          </div>
-          <p>
-            Full-stack personal budget and group debt manager independently upgraded from an academic project to production QA standards: stateless JWT auth, REST &amp; GraphQL APIs, WebSockets, Swagger/OpenAPI, Testcontainers (MySQL 8.4), Playwright E2E, and ~82.5% JaCoCo coverage tracked in SonarCloud.
+        <header class="rail-identity">
+          <h1>Maksymilian Pęcek</h1>
+          <p class="rail-role">Backend · QA Automation · Cloud IaC</p>
+          <p class="rail-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Kraków, PL · Hybrid &amp; Remote</span>
           </p>
-          <div class="tech-row">
-            <span>Java 21</span>
-            <span>Spring Boot 4</span>
-            <span>MySQL</span>
-            <span>Testcontainers</span>
-            <span>Playwright</span>
-            <span>Docker</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/mpecek2077/budget-split" target="_blank" rel="noopener">Source on GitHub →</a>
-          </div>
-        </article>
+        </header>
 
-        <article class="card project-card">
-          <div class="card-top">
-            <h3>FLYDES - 3D Parts Platform</h3>
-            <span class="tag tag-accent">B.Eng. Thesis</span>
-          </div>
-          <p>
-            E-commerce and B2B platform for configuring, pricing, and ordering custom 3D-printed automotive parts. Includes an interactive 3D viewer, server-verified checkout pricing, custom STL/OBJ/3MF uploads stored outside <code>public/</code>, Prisma migrations, Auth.js v5, and smoke tests.
-          </p>
-          <div class="tech-row">
-            <span>Next.js 16</span>
-            <span>TypeScript</span>
-            <span>Prisma</span>
-            <span>PostgreSQL</span>
-            <span>Docker</span>
-          </div>
-          <div class="card-links">
-            <a href="https://praca-inzynierska-gamma.vercel.app/" target="_blank" rel="noopener">Live Demo →</a>
-            <a href="https://github.com/mpecek2077/Bachelor-of-Engineering-Thesis" target="_blank" rel="noopener">Source on GitHub →</a>
-          </div>
-        </article>
+        <nav class="rail-nav" aria-label="Sections">
+          <a class="rail-link is-active" href="#overview" data-section="overview">
+            <span class="mono-idx">01</span>
+            <span>Overview</span>
+          </a>
+          <a class="rail-link" href="#projects" data-section="projects">
+            <span class="mono-idx">02</span>
+            <span>Selected Work</span>
+          </a>
+          <a class="rail-link" href="#experience" data-section="experience">
+            <span class="mono-idx">03</span>
+            <span>Experience</span>
+          </a>
+          <a class="rail-link" href="#stack" data-section="stack">
+            <span class="mono-idx">04</span>
+            <span>Technical Matrix</span>
+          </a>
+          <a class="rail-link" href="#contact" data-section="contact">
+            <span class="mono-idx">05</span>
+            <span>Contact</span>
+          </a>
+        </nav>
 
-        <article class="card project-card">
-          <div class="card-top">
-            <h3>Azure Shared Cloud Infrastructure</h3>
-            <span class="tag">IaC · Security</span>
-          </div>
-          <p>
-            Modular Microsoft Azure shared cloud foundation provisioned with OpenTofu / Terraform. Implements Azure Key Vault in strict RBAC mode with SOPS-encrypted secrets in Git, remote tfstate, private VNet subnets, opt-in ACR with Managed Identity, Log Analytics ingestion caps, and FinOps budget alerts.
-          </p>
-          <div class="tech-row">
-            <span>OpenTofu</span>
-            <span>Terraform</span>
-            <span>Azure</span>
-            <span>Key Vault</span>
-            <span>SOPS</span>
-            <span>RBAC</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/mpecek2077/azure-terraform-infra" target="_blank" rel="noopener">Source on GitHub →</a>
-          </div>
-        </article>
+        <div class="rail-tools">
+          <button type="button" class="palette-trigger" id="openPaletteBtn">
+            <span>Quick jump</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+        </div>
 
-        <article class="card project-card">
-          <div class="card-top">
-            <h3>Training Tracker</h3>
-            <span class="tag">Offline PWA</span>
+        <div class="rail-footer">
+          <div class="rail-socials">
+            <a href="https://github.com/mpecek2077" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/maksymilian-pecek" target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>
-          <p>
-            Zero-dependency offline-first workout and calisthenics progression tracker built with native ES modules. Features a network-first Service Worker, custom SVG progression charts, resilient Hevy CSV parser with deduplication, JSON backup/export, and Node.js unit tests in GitHub Actions.
-          </p>
-          <div class="tech-row">
-            <span>JavaScript</span>
-            <span>PWA</span>
-            <span>Service Worker</span>
-            <span>SVG</span>
-            <span>GitHub Actions</span>
-          </div>
-          <div class="card-links">
-            <a href="https://mpecek2077.github.io/training-tracker/" target="_blank" rel="noopener">Live Demo →</a>
-            <a href="https://github.com/mpecek2077/training-tracker" target="_blank" rel="noopener">Source on GitHub →</a>
-          </div>
-        </article>
+          <button type="button" class="rail-copy" id="copyEmailRail" data-email="pecekmaksymilian@gmail.com">
+            <span>Copy email</span>
+            <kbd>C</kbd>
+          </button>
+        </div>
       </div>
-    </section>
+    </aside>
 
-    <section id="experience" class="section">
-      <div class="section-head">
-        <h2>Experience &amp; Education</h2>
-      </div>
-      <div class="two-col">
-        <div class="card">
-          <h3>Work Experience</h3>
-          <div class="timeline-item">
-            <div class="timeline-head">
-              <strong>IT Intern</strong>
-              <span>07.2026 - 08.2026</span>
+    <main id="main" class="dossier">
+      <section id="overview" class="dossier-section" data-section-panel="overview">
+        <div class="section-meta">
+          <span class="section-tag">01 / OVERVIEW</span>
+          <span class="section-note">B.Eng. Candidate · Cracow University of Technology</span>
+        </div>
+
+        <h2 class="display-statement">
+          Engineering reliable <em>backend</em> systems, automated <em>QA</em> suites, and reproducible <em>cloud</em> infrastructure.
+        </h2>
+
+        <p class="lead-copy">
+          4th-year Applied Computer Science student (expected graduation Jan 2027, GPA 4.24/5.0, 4.60 latest semester) and certified IT Technician. I build containerized Java 21 / Spring Boot and TypeScript / Next.js applications verified with real Testcontainers &amp; Playwright runs, provision modular Microsoft Azure environments with OpenTofu/SOPS, and automate n8n + local LLM pipelines.
+        </p>
+
+        <dl class="spec-strip">
+          <div class="spec-cell">
+            <dt>GPA · Last Sem</dt>
+            <dd>4.24 / 5.0 <span class="spec-sub">· 4.60</span></dd>
+          </div>
+          <div class="spec-cell">
+            <dt>Coverage Gate</dt>
+            <dd>~82.5% <span class="spec-sub">JaCoCo</span></dd>
+          </div>
+          <div class="spec-cell">
+            <dt>B.Eng. Target</dt>
+            <dd>01.2027 <span class="spec-sub">PK</span></dd>
+          </div>
+          <div class="spec-cell">
+            <dt>Languages</dt>
+            <dd>PL / EN <span class="spec-sub">C1</span></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="projects" class="dossier-section" data-section-panel="projects">
+        <div class="section-meta">
+          <span class="section-tag">02 / SELECTED WORK</span>
+          <span class="section-note">Click any row or press 1–4 to inspect architecture &amp; screenshots</span>
+        </div>
+
+        <div class="filter-bar" role="toolbar" aria-label="Filter projects by domain">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (4)</button>
+          <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend &amp; QA</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+          <button type="button" class="filter-btn" data-filter="cloud" aria-pressed="false">Cloud IaC</button>
+          <button type="button" class="filter-btn" data-filter="pwa" aria-pressed="false">Offline PWA</button>
+        </div>
+
+        <div class="project-ledger" id="projectLedger">
+          <!-- 01 Budget Split -->
+          <article class="project-row is-open" id="project-1" data-category="backend" data-project-index="1">
+            <button type="button" class="project-trigger" aria-expanded="true" aria-controls="drawer-1">
+              <span class="proj-num">01</span>
+              <span class="proj-title-wrap">
+                <span class="proj-title">Budget Split</span>
+                <span class="proj-takeaway">Group ledger upgraded to Spring Boot 4 + real MySQL 8.4 Testcontainers &amp; Playwright E2E</span>
+              </span>
+              <span class="proj-tags">
+                <span>Java 21</span>
+                <span>Spring Boot 4</span>
+                <span>Playwright</span>
+              </span>
+              <span class="proj-toggle" aria-hidden="true">−</span>
+            </button>
+
+            <div class="project-drawer" id="drawer-1">
+              <div class="drawer-grid">
+                <div class="drawer-copy">
+                  <p>
+                    Full-stack personal finance and group expense manager independently hardened from a university build to production QA discipline: stateless JWT auth, dual REST + GraphQL APIs, WebSocket updates, OpenAPI contracts, and reproducible Docker Compose environments.
+                  </p>
+                  <ul class="decision-list">
+                    <li><strong>Why real DB tests:</strong> Integration suites spin up ephemeral <code>MySQL 8.4</code> via Testcontainers instead of H2 mocks, catching real dialect and constraint edge cases.</li>
+                    <li><strong>Quality gate:</strong> Enforced ~82.5% JaCoCo line coverage tracked in SonarCloud alongside deterministic Playwright E2E flows.</li>
+                  </ul>
+                  <div class="drawer-meta-tags">
+                    <span>Java 21</span>
+                    <span>Spring Boot 4</span>
+                    <span>React 19</span>
+                    <span>TypeScript</span>
+                    <span>MySQL 8.4</span>
+                    <span>Swagger / OpenAPI</span>
+                    <span>Testcontainers</span>
+                    <span>SonarCloud</span>
+                  </div>
+                  <div class="drawer-links">
+                    <a class="action-link" href="https://github.com/mpecek2077/budget-split" target="_blank" rel="noopener">Source on GitHub ↗</a>
+                  </div>
+                </div>
+
+                <div class="drawer-visual">
+                  <div class="visual-tabs" role="tablist" aria-label="Budget Split screenshots">
+                    <button type="button" class="visual-tab is-active" role="tab" aria-selected="true"
+                      data-target-img="img-budget"
+                      data-src="./assets/budget-transactions.png"
+                      data-alt="Budget Split transactions view showing categorized expenses and ledger controls"
+                      data-caption="Budget Split — Transactions ledger &amp; filtering UI">
+                      Transactions UI
+                    </button>
+                    <button type="button" class="visual-tab" role="tab" aria-selected="false"
+                      data-target-img="img-budget"
+                      data-src="./assets/budget-swagger.png"
+                      data-alt="Budget Split Swagger OpenAPI documentation endpoints"
+                      data-caption="Budget Split — Auto-generated Swagger / OpenAPI contract">
+                      Swagger OpenAPI
+                    </button>
+                  </div>
+                  <figure class="shot-frame">
+                    <button type="button" class="shot-btn" data-lightbox data-img-id="img-budget" aria-label="Zoom Budget Split screenshot">
+                      <img id="img-budget" src="./assets/budget-transactions.png"
+                        alt="Budget Split transactions view showing categorized expenses and ledger controls"
+                        data-caption="Budget Split — Transactions ledger &amp; filtering UI"
+                        loading="lazy" />
+                      <span class="zoom-badge">Zoom [↗]</span>
+                    </button>
+                  </figure>
+                </div>
+              </div>
             </div>
-            <div class="timeline-org">Digitalization Center, Cracow University of Technology</div>
-            <ul>
-              <li>Configured and evaluated local LLMs (<code>llama.cpp</code>, Jan AI) with prompts enforcing strict JSON output.</li>
-              <li>Built automated <code>n8n</code> workflows (REST APIs) routing user input to local AI services.</li>
-              <li>Diagnosed and resolved local server bottlenecks affecting stability and throughput.</li>
-            </ul>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-head">
-              <strong>Customer Service &amp; Logistics</strong>
-              <span>09.2022 - 08.2025</span>
+          </article>
+
+          <!-- 02 FLYDES -->
+          <article class="project-row" id="project-2" data-category="fullstack" data-project-index="2">
+            <button type="button" class="project-trigger" aria-expanded="false" aria-controls="drawer-2">
+              <span class="proj-num">02</span>
+              <span class="proj-title-wrap">
+                <span class="proj-title">FLYDES — 3D Parts Platform</span>
+                <span class="proj-takeaway">B.Eng. Thesis: Next.js 16 3D automotive configurator with isolated CAD storage &amp; server-verified pricing</span>
+              </span>
+              <span class="proj-tags">
+                <span>Next.js 16</span>
+                <span>TypeScript</span>
+                <span>PostgreSQL</span>
+              </span>
+              <span class="proj-toggle" aria-hidden="true">+</span>
+            </button>
+
+            <div class="project-drawer" id="drawer-2" hidden>
+              <div class="drawer-grid">
+                <div class="drawer-copy">
+                  <p>
+                    B.Eng. thesis platform for configuring, quoting, and ordering custom 3D-printed automotive components. Combines an interactive <code>@google/model-viewer</code> viewport with strict backend pricing verification and customer STL/OBJ/3MF uploads.
+                  </p>
+                  <ul class="decision-list">
+                    <li><strong>Upload isolation:</strong> Custom CAD files are validated and persisted outside <code>public/</code> to eliminate direct static exposure and path-traversal risks.</li>
+                    <li><strong>Checkout integrity:</strong> Cart totals and material multipliers are recalculated server-side against Prisma / PostgreSQL before order confirmation.</li>
+                  </ul>
+                  <div class="drawer-meta-tags">
+                    <span>Next.js 16</span>
+                    <span>TypeScript</span>
+                    <span>Prisma</span>
+                    <span>PostgreSQL (Neon / Docker)</span>
+                    <span>Auth.js v5</span>
+                    <span>model-viewer</span>
+                    <span>Smoke Tests</span>
+                  </div>
+                  <div class="drawer-links">
+                    <a class="action-link is-primary" href="https://praca-inzynierska-gamma.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a>
+                    <a class="action-link" href="https://github.com/mpecek2077/Bachelor-of-Engineering-Thesis" target="_blank" rel="noopener">Source on GitHub ↗</a>
+                  </div>
+                </div>
+
+                <div class="drawer-visual">
+                  <div class="schematic-box" aria-label="FLYDES request and storage architecture diagram">
+                    <div class="schematic-label">ARCHITECTURE SCHEMATIC · SERVER BOUNDARIES</div>
+                    <svg viewBox="0 0 440 165" class="arch-svg" role="img" aria-label="Data flow from Next.js 3D Viewer to Server Pricing, Auth.js v5, PostgreSQL, and isolated CAD upload store">
+                      <rect x="8" y="16" width="122" height="58" fill="#141412" stroke="#353530" />
+                      <text x="18" y="37" fill="#efeee9" font-size="11" font-family="JetBrains Mono, monospace">CLIENT</text>
+                      <text x="18" y="54" fill="#98978f" font-size="10" font-family="JetBrains Mono, monospace">3D model-viewer</text>
+                      <text x="18" y="67" fill="#98978f" font-size="9" font-family="JetBrains Mono, monospace">STL / OBJ / 3MF</text>
+
+                      <line x1="130" y1="45" x2="162" y2="45" stroke="#e07a3c" stroke-width="1.5" />
+                      <polygon points="162,41 170,45 162,49" fill="#e07a3c" />
+
+                      <rect x="170" y="16" width="124" height="58" fill="#141412" stroke="#e07a3c" />
+                      <text x="180" y="37" fill="#efeee9" font-size="11" font-family="JetBrains Mono, monospace">NEXT.JS SERVER</text>
+                      <text x="180" y="54" fill="#98978f" font-size="10" font-family="JetBrains Mono, monospace">Auth.js v5 + Quote</text>
+                      <text x="180" y="67" fill="#e07a3c" font-size="9" font-family="JetBrains Mono, monospace">Server Price Check</text>
+
+                      <line x1="294" y1="36" x2="322" y2="36" stroke="#65645e" stroke-width="1.2" />
+                      <polygon points="322,33 328,36 322,39" fill="#65645e" />
+
+                      <rect x="328" y="12" width="104" height="48" fill="#141412" stroke="#353530" />
+                      <text x="338" y="32" fill="#efeee9" font-size="10" font-family="JetBrains Mono, monospace">POSTGRESQL</text>
+                      <text x="338" y="47" fill="#98978f" font-size="9" font-family="JetBrains Mono, monospace">Prisma Schema</text>
+
+                      <line x1="232" y1="74" x2="232" y2="104" stroke="#65645e" stroke-width="1.2" />
+                      <polygon points="229,104 232,110 235,104" fill="#65645e" />
+
+                      <rect x="148" y="110" width="284" height="44" fill="#141412" stroke="#353530" stroke-dasharray="4 3" />
+                      <text x="160" y="129" fill="#efeee9" font-size="10" font-family="JetBrains Mono, monospace">ISOLATED STORAGE (OUTSIDE /public)</text>
+                      <text x="160" y="144" fill="#98978f" font-size="9" font-family="JetBrains Mono, monospace">Path sanitization + MIME verification</text>
+                    </svg>
+                  </div>
+                  <div class="part-strip">
+                    <figure class="part-thumb">
+                      <img src="./assets/flydes-m3.png" alt="FLYDES M3 3D printed automotive part preview" loading="lazy" />
+                      <figcaption>CAD Catalog · M3</figcaption>
+                    </figure>
+                    <figure class="part-thumb">
+                      <img src="./assets/flydes-spoiler.png" alt="FLYDES custom spoiler 3D part preview" loading="lazy" />
+                      <figcaption>CAD Catalog · Aero</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="timeline-org">Albert Heijn (Netherlands), Ampol Kraków, Biedronka</div>
-            <ul>
-              <li>Performed quality and inventory checks, detected stock discrepancies, and handled operational escalations.</li>
-              <li>Collaborated daily in English (C1) across international teams and supported staff onboarding.</li>
-            </ul>
+          </article>
+
+          <!-- 03 Azure IaC -->
+          <article class="project-row" id="project-3" data-category="cloud" data-project-index="3">
+            <button type="button" class="project-trigger" aria-expanded="false" aria-controls="drawer-3">
+              <span class="proj-num">03</span>
+              <span class="proj-title-wrap">
+                <span class="proj-title">Azure Shared Cloud Infrastructure</span>
+                <span class="proj-takeaway">Modular OpenTofu / Terraform foundation with Key Vault RBAC, SOPS Git secrets &amp; FinOps caps</span>
+              </span>
+              <span class="proj-tags">
+                <span>OpenTofu</span>
+                <span>Azure RBAC</span>
+                <span>SOPS</span>
+              </span>
+              <span class="proj-toggle" aria-hidden="true">+</span>
+            </button>
+
+            <div class="project-drawer" id="drawer-3" hidden>
+              <div class="drawer-grid">
+                <div class="drawer-copy">
+                  <p>
+                    Production-minded Azure shared landing zone authored in HCL for OpenTofu / Terraform. Engineered around zero-plaintext secrets in Git, strict least-privilege RBAC, private network boundaries, and explicit student/team cost guardrails.
+                  </p>
+                  <ul class="decision-list">
+                    <li><strong>Security model:</strong> Azure Key Vault runs in strict RBAC mode backed by SOPS-encrypted secrets in version control and passwordless Managed Identity (<code>AcrPull</code>).</li>
+                    <li><strong>FinOps guardrails:</strong> Enforces Log Analytics daily ingestion caps, modular opt-in ACR + Bastion toggles, remote state locking, and automated budget alerts.</li>
+                  </ul>
+                  <div class="drawer-meta-tags">
+                    <span>OpenTofu / Terraform</span>
+                    <span>Microsoft Azure</span>
+                    <span>Key Vault RBAC</span>
+                    <span>SOPS</span>
+                    <span>Private VNet</span>
+                    <span>Managed Identity</span>
+                    <span>FinOps Alerts</span>
+                  </div>
+                  <div class="drawer-links">
+                    <a class="action-link" href="https://github.com/mpecek2077/azure-terraform-infra" target="_blank" rel="noopener">Source on GitHub ↗</a>
+                  </div>
+                </div>
+
+                <div class="drawer-visual">
+                  <div class="schematic-box" aria-label="Azure Shared Cloud Infrastructure topology diagram">
+                    <div class="schematic-label">CLOUD TOPOLOGY · LEAST PRIVILEGE &amp; FINOPS</div>
+                    <svg viewBox="0 0 440 198" class="arch-svg" role="img" aria-label="OpenTofu and SOPS provisioning Azure VNet, Key Vault RBAC, opt-in ACR with Managed Identity, and FinOps guardrails">
+                      <rect x="8" y="14" width="120" height="52" fill="#141412" stroke="#353530" />
+                      <text x="18" y="34" fill="#efeee9" font-size="10" font-family="JetBrains Mono, monospace">GIT + SOPS</text>
+                      <text x="18" y="49" fill="#98978f" font-size="9" font-family="JetBrains Mono, monospace">Encrypted secrets</text>
+
+                      <line x1="128" y1="40" x2="156" y2="40" stroke="#e07a3c" stroke-width="1.5" />
+                      <polygon points="156,36 164,40 156,44" fill="#e07a3c" />
+
+                      <rect x="164" y="14" width="124" height="52" fill="#141412" stroke="#e07a3c" />
+                      <text x="174" y="34" fill="#efeee9" font-size="10" font-family="JetBrains Mono, monospace">OPENTOFU / HCL</text>
+                      <text x="174" y="49" fill="#98978f" font-size="9" font-family="JetBrains Mono, monospace">Remote tfstate lock</text>
+
+                      <line x1="288" y1="40" x2="314" y2="40" stroke="#65645e" stroke-width="1.2" />
+                      <polygon points="314,37 320,40 314,43" fill="#65645e" />
+
+                      <rect x="320" y="14" width="112" height="52" fill="#141412" stroke="#353530" />
+                      <text x="330" y="34" fill="#efeee9" font-size="10" font-family="JetBrains Mono, monospace">KEY VAULT</text>
+                      <text x="330" y="49" fill="#4ade80" font-size="9" font-family="JetBrains Mono, monospace">Strict RBAC Mode</text>
+
+                      <rect x="8" y="88" width="206" height="96" fill="#111110" stroke="#353530" />
+                      <text x="18" y="108" fill="#efeee9" font-size="10" font-family="JetBrains Mono, monospace">AZURE PRIVATE VNET</text>
+                      <text x="18" y="126" fill="#98978f" font-size="9" font-family="JetBrains Mono, monospace">· Segmented app / data subnets</text>
+                      <text x="18" y="143" fill="#98978f" font-size="9" font-family="JetBrains Mono, monospace">· Optional Bastion toggle</text>
+                      <text x="18" y="160" fill="#98978f" font-size="9" font-family="JetBrains Mono, monospace">· Managed Identity (AcrPull)</text>
+
+                      <rect x="226" y="88" width="206" height="96" fill="#111110" stroke="#353530" />
+                      <text x="236" y="108" fill="#efeee9" font-size="10" font-family="JetBrains Mono, monospace">GOVERNANCE &amp; FINOPS</text>
+                      <text x="236" y="126" fill="#98978f" font-size="9" font-family="JetBrains Mono, monospace">· Opt-in Container Registry</text>
+                      <text x="236" y="143" fill="#98978f" font-size="9" font-family="JetBrains Mono, monospace">· Log Analytics daily quota</text>
+                      <text x="236" y="160" fill="#e07a3c" font-size="9" font-family="JetBrains Mono, monospace">· Automated budget alerts</text>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Training Tracker -->
+          <article class="project-row" id="project-4" data-category="pwa" data-project-index="4">
+            <button type="button" class="project-trigger" aria-expanded="false" aria-controls="drawer-4">
+              <span class="proj-num">04</span>
+              <span class="proj-title-wrap">
+                <span class="proj-title">Training Tracker</span>
+                <span class="proj-takeaway">Zero-dependency offline-first PWA with native ES modules, SVG charts &amp; Hevy CSV deduplication</span>
+              </span>
+              <span class="proj-tags">
+                <span>Vanilla JS</span>
+                <span>PWA</span>
+                <span>CI Tests</span>
+              </span>
+              <span class="proj-toggle" aria-hidden="true">+</span>
+            </button>
+
+            <div class="project-drawer" id="drawer-4" hidden>
+              <div class="drawer-grid">
+                <div class="drawer-copy">
+                  <p>
+                    Offline-first strength &amp; calisthenics progression app engineered with zero runtime frameworks or build steps. Relies on clean browser primitives, a network-first Service Worker, custom SVG visualizations, and local-first JSON/CSV portability.
+                  </p>
+                  <ul class="decision-list">
+                    <li><strong>Resilient import:</strong> Custom Hevy CSV parser normalizes quoted fields and deduplicates historical sets without external parser libraries.</li>
+                    <li><strong>CI reliability:</strong> Core progression math and parser edge cases run under Node.js unit tests in GitHub Actions.</li>
+                  </ul>
+                  <div class="drawer-meta-tags">
+                    <span>ES Modules</span>
+                    <span>Service Worker</span>
+                    <span>Custom SVG Charts</span>
+                    <span>Hevy CSV Parser</span>
+                    <span>Node.js Unit Tests</span>
+                    <span>GitHub Actions</span>
+                  </div>
+                  <div class="drawer-links">
+                    <a class="action-link is-primary" href="https://mpecek2077.github.io/training-tracker/" target="_blank" rel="noopener">Live Demo ↗</a>
+                    <a class="action-link" href="https://github.com/mpecek2077/training-tracker" target="_blank" rel="noopener">Source on GitHub ↗</a>
+                  </div>
+                </div>
+
+                <div class="drawer-visual">
+                  <div class="visual-tabs" role="tablist" aria-label="Training Tracker screenshots">
+                    <button type="button" class="visual-tab is-active" role="tab" aria-selected="true"
+                      data-target-img="img-training"
+                      data-src="./assets/training-dashboard.png"
+                      data-alt="Training Tracker dashboard with workout volume and progression charts"
+                      data-caption="Training Tracker — Offline dashboard &amp; SVG volume analytics">
+                      Dashboard
+                    </button>
+                    <button type="button" class="visual-tab" role="tab" aria-selected="false"
+                      data-target-img="img-training"
+                      data-src="./assets/training-skills.png"
+                      data-alt="Training Tracker calisthenics skills progression tree"
+                      data-caption="Training Tracker — Calisthenics skill milestone tracking">
+                      Skills Tree
+                    </button>
+                  </div>
+                  <figure class="shot-frame">
+                    <button type="button" class="shot-btn" data-lightbox data-img-id="img-training" aria-label="Zoom Training Tracker screenshot">
+                      <img id="img-training" src="./assets/training-dashboard.png"
+                        alt="Training Tracker dashboard with workout volume and progression charts"
+                        data-caption="Training Tracker — Offline dashboard &amp; SVG volume analytics"
+                        loading="lazy" />
+                      <span class="zoom-badge">Zoom [↗]</span>
+                    </button>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience" class="dossier-section" data-section-panel="experience">
+        <div class="section-meta">
+          <span class="section-tag">03 / EXPERIENCE &amp; EDUCATION</span>
+          <span class="section-note">Industry internship, operations &amp; academic track</span>
+        </div>
+
+        <div class="ledger-group">
+          <h3 class="ledger-heading">Work Experience</h3>
+
+          <div class="ledger-row">
+            <div class="ledger-date">07.2026 — 08.2026</div>
+            <div class="ledger-body">
+              <div class="ledger-title-line">
+                <strong>IT Intern</strong>
+                <span class="ledger-org">Digitalization Center, Cracow University of Technology</span>
+              </div>
+              <ul>
+                <li>Configured and evaluated local LLMs (<code>llama.cpp</code>, Jan AI) with prompts enforcing strict JSON schemas.</li>
+                <li>Built automated <code>n8n</code> REST API workflows routing user requests to local AI services.</li>
+                <li>Diagnosed and resolved local server bottlenecks impacting stability and throughput.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-date">09.2022 — 08.2025</div>
+            <div class="ledger-body">
+              <div class="ledger-title-line">
+                <strong>Customer Service &amp; Logistics</strong>
+                <span class="ledger-org">Albert Heijn (Netherlands) · Ampol Kraków · Biedronka</span>
+              </div>
+              <ul>
+                <li>Executed quality and inventory audits, detected stock discrepancies, and handled operational escalations.</li>
+                <li>Collaborated daily in English (C1) across international teams and supported new-hire onboarding.</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="card">
-          <h3>Education</h3>
-          <div class="timeline-item">
-            <div class="timeline-head">
-              <strong>B.Eng. in Applied Computer Science</strong>
-              <span>10.2023 - 01.2027 (exp.)</span>
-            </div>
-            <div class="timeline-org">Cracow University of Technology</div>
-            <ul>
-              <li>GPA: <strong>4.24 / 5.0</strong> overall (<strong>4.60</strong> in the latest semester).</li>
-              <li>Thesis: "Design and implementation of an e-commerce platform for configuration and order management".</li>
-            </ul>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-head">
-              <strong>IT Technician</strong>
-              <span>09.2019 - 06.2023</span>
-            </div>
-            <div class="timeline-org">A. Średniawski Technical High School, Myślenice</div>
-            <ul>
-              <li>Foundation in computer networking, Linux/Windows administration, diagnostics, and programming.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+        <div class="ledger-group">
+          <h3 class="ledger-heading">Education</h3>
 
-    <section id="skills" class="section">
-      <div class="section-head">
-        <h2>Core Stack</h2>
-      </div>
-      <div class="skills-grid">
-        <div class="card skill-card">
-          <h3>Backend &amp; Data</h3>
-          <p>Java 21, Spring Boot, TypeScript, Node.js, Python, PostgreSQL, MySQL, Prisma, REST API, GraphQL, WebSockets</p>
-        </div>
-        <div class="card skill-card">
-          <h3>Testing &amp; QA</h3>
-          <p>JUnit 5, Testcontainers, Playwright (E2E), JaCoCo, SonarCloud, Postman, OpenAPI / Swagger</p>
-        </div>
-        <div class="card skill-card">
-          <h3>Cloud &amp; DevOps</h3>
-          <p>Microsoft Azure, Terraform / OpenTofu, Azure Key Vault, SOPS, Docker, Nginx, Linux, Git, GitHub Actions</p>
-        </div>
-        <div class="card skill-card">
-          <h3>Frontend &amp; AI Automation</h3>
-          <p>Next.js, React, HTML, CSS/SCSS, n8n workflows, local LLMs (llama.cpp, Jan AI), JSON prompting</p>
-        </div>
-      </div>
-    </section>
-  </main>
+          <div class="ledger-row">
+            <div class="ledger-date">10.2023 — 01.2027 (exp.)</div>
+            <div class="ledger-body">
+              <div class="ledger-title-line">
+                <strong>B.Eng. in Applied Computer Science</strong>
+                <span class="ledger-org">Cracow University of Technology</span>
+              </div>
+              <ul>
+                <li>GPA: <strong>4.24 / 5.0</strong> overall (<strong>4.60</strong> in the latest semester).</li>
+                <li>Thesis: "Design and implementation of an e-commerce platform for configuration and order management".</li>
+              </ul>
+            </div>
+          </div>
 
-  <footer id="contact" class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Maksymilian Pęcek</strong>
-        <p class="muted">Kraków, Poland · English (C1), Polish (native)</p>
+          <div class="ledger-row">
+            <div class="ledger-date">09.2019 — 06.2023</div>
+            <div class="ledger-body">
+              <div class="ledger-title-line">
+                <strong>IT Technician</strong>
+                <span class="ledger-org">A. Średniawski Technical High School, Myślenice</span>
+              </div>
+              <ul>
+                <li>Core training in computer networking, Linux/Windows system administration, diagnostics, and programming.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack" class="dossier-section" data-section-panel="stack">
+        <div class="section-meta">
+          <span class="section-tag">04 / TECHNICAL MATRIX</span>
+          <span class="section-note">Core technologies used across production-minded projects</span>
+        </div>
+
+        <div class="matrix-table">
+          <div class="matrix-row">
+            <div class="matrix-key">Backend &amp; Data</div>
+            <div class="matrix-val">Java 21 · Spring Boot 4 · TypeScript · Node.js · Python · PostgreSQL · MySQL 8.4 · Prisma · REST · GraphQL · WebSockets</div>
+          </div>
+          <div class="matrix-row">
+            <div class="matrix-key">Testing &amp; QA</div>
+            <div class="matrix-val">JUnit 5 · Testcontainers · Playwright (E2E) · JaCoCo · SonarCloud · Postman · Swagger / OpenAPI</div>
+          </div>
+          <div class="matrix-row">
+            <div class="matrix-key">Cloud &amp; DevOps</div>
+            <div class="matrix-val">Microsoft Azure · Terraform / OpenTofu · Azure Key Vault (RBAC) · SOPS · Docker · Nginx · Linux · GitHub Actions</div>
+          </div>
+          <div class="matrix-row">
+            <div class="matrix-key">Frontend &amp; AI</div>
+            <div class="matrix-val">Next.js 16 · React 19 · HTML5 · CSS / SCSS · n8n · Local LLMs (llama.cpp, Jan AI) · Strict JSON Prompting</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="dossier-section dossier-contact" data-section-panel="contact">
+        <div class="section-meta">
+          <span class="section-tag">05 / CONTACT</span>
+          <span class="section-note">Available for Junior Backend / QA Automation / DevOps roles</span>
+        </div>
+
+        <div class="contact-block">
+          <p class="contact-lead">Direct contact</p>
+          <div class="contact-email-row">
+            <a class="contact-email" href="mailto:pecekmaksymilian@gmail.com">pecekmaksymilian@gmail.com</a>
+            <button type="button" class="action-link" id="copyEmailFooter" data-email="pecekmaksymilian@gmail.com">Copy address [C]</button>
+          </div>
+          <div class="contact-links">
+            <a href="https://github.com/mpecek2077" target="_blank" rel="noopener">github.com/mpecek2077 ↗</a>
+            <a href="https://www.linkedin.com/in/maksymilian-pecek" target="_blank" rel="noopener">linkedin.com/in/maksymilian-pecek ↗</a>
+          </div>
+        </div>
+
+        <footer class="dossier-footer">
+          <span>Maksymilian Pęcek · Kraków, Poland</span>
+          <span class="shortcut-legend">Shortcuts: <kbd>Ctrl K</kbd> palette · <kbd>1</kbd>–<kbd>4</kbd> projects · <kbd>C</kbd> copy email</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Command Palette Dialog -->
+  <div class="modal-backdrop" id="commandPalette" role="dialog" aria-modal="true" aria-labelledby="paletteLabel" hidden>
+    <div class="palette-box">
+      <div class="palette-head">
+        <label id="paletteLabel" for="paletteInput" class="sr-only">Quick navigation and actions</label>
+        <span class="palette-prompt" aria-hidden="true">&gt;</span>
+        <input id="paletteInput" type="text" placeholder="Type a project, section, or action (e.g. Budget, Azure, Copy)..." autocomplete="off" />
+        <kbd>Esc</kbd>
       </div>
-      <div class="footer-links">
-        <a href="mailto:pecekmaksymilian@gmail.com">pecekmaksymilian@gmail.com</a>
-        <a href="https://github.com/mpecek2077" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/maksymilian-pecek" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
     </div>
-  </footer>
+  </div>
+
+  <!-- Screenshot Lightbox Dialog -->
+  <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <span id="lightboxCaption">Screenshot preview</span>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close screenshot preview">Close [Esc]</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
   <script type="module" src="./script.js"></script>
